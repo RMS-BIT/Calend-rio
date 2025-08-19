@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Modern Interactive Calendar - UI Inspired by bee_ui.ux</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Custom glassmorphism and UI adjustments */
+  body {
+    background: #121212;
+    font-family: 'Inter', sans-serif;
+    color: #eee;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .glass-panel {
+    background: rgba(30,30,30,0.72);
+    backdrop-filter: blur(20px);
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow:
+      0 4px 8px rgba(0,0,0,0.6),
+      inset 0 0 20px rgba(255,255,255,0.05);
+  }
+  .icon-button {
+    transition: background-color 0.3s ease;
+  }
+  .icon-button:hover, .icon-button.active {
+    background-color: rgba(255 255 255 / 0.15);
+  }
+  .calendar-day {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .calendar-day:hover {
+    background-color: rgba(255 255 255 / 0.10);
+  }
+  .calendar-day.selected {
+    background-color: #5b21b6; /* violet-700 */
+    color: white;
+  }
+  /* Scrollbar styling for horizontal scroll container */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  /* Nested modal styles */
+  #tabModal {
+    background: rgba(0,0,0,0.8);
+  }
+  /* Buttons for navigation on calendar */
+  button:focus {
+    outline: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="min-h-screen flex flex-col items-center justify-center p-6">
+
+  <!-- Top Header / Navigation -->
+  <header class="w-full max-w-6xl flex justify-between items-center mb-6 text-gray-300">
+    <h1 class="text-3xl font-semibold tracking-wide select-none">Interactive Calendar</h1>
+    <div class="flex space-x-4">
+      <button id="todayBtn" class="icon-button px-4 py-2 rounded-md text-sm font-medium hover:bg-violet-700/70 border border-violet-700">Today</button>
+      <button id="prevMonth" class="icon-button hover:bg-violet-700/70 rounded-md p-2" title="Previous Month" aria-label="Previous Month">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 stroke-violet-400" fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <button id="nextMonth" class="icon-button hover:bg-violet-700/70 rounded-md p-2" title="Next Month" aria-label="Next Month">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 stroke-violet-400" fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Application Panel -->
+  <main class="glass-panel w-full max-w-6xl px-8 py-6 grid grid-cols-12 gap-6 shadow-2xl">
+
+    <!-- Sidebar with main icons -->
+    <nav class="col-span-2 flex flex-col space-y-6 text-gray-400">
+      <button id="monthViewBtn" class="icon-button flex items-center space-x-3 p-3 rounded-md active" title="Month View">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 stroke-violet-400" fill="none" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+        <span class="text-lg font-semibold select-none">Month</span>
+      </button>
+      <button id="weekViewBtn" class="icon-button flex items-center space-x-3 p-3 rounded-md" title="Week View">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 stroke-violet-400" fill="none" viewBox="0 0 24 24" stroke-width="2"><rect x="1" y="5" width="22" height="15" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /><line x1="8" y1="20" x2="8" y2="10" /></svg>
+        <span class="text-lg font-semibold select-none">Week</span>
+      </button>
+      <button id="dayViewBtn" class="icon-button flex items-center space-x-3 p-3 rounded-md" title="Day View">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 stroke-violet-400" fill="none" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /></svg>
+        <span class="text-lg font-semibold select-none">Day</span>
+      </button>
+      <button id="tasksBtn" class="icon-button flex items-center space-x-3 p-3 rounded-md" title="Tasks / Notes">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 stroke-violet-400" fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M9 11l3 3L22 4" /><path d="M21 12v5a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h7" /></svg>
+        <span class="text-lg font-semibold select-none">Tasks</span>
+      </button>
+    </nav>
+
+    <!-- Calendar Content Area -->
+    <section id="calendarContent" class="col-span-10 bg-[#1e1e1e] rounded-xl p-6 shadow-inner overflow-auto max-h-[600px]">
+      <!-- Dynamic content will be injected here by JS -->
+    </section>
+
+  </main>
+
+</div>
+
+<!-- Modal for embedded new tab (within UI) -->
+<div id="tabModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-6 bg-black bg-opacity-90">
+  <div class="glass-panel max-w-5xl w-full h-[80vh] flex flex-col rounded-xl shadow-xl overflow-hidden relative">
+    <button id="modalCloseBtn" class="absolute top-3 right-3 text-gray-400 hover:text-white p-2 rounded-full hover:bg-violet-700/70" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+    </button>
+    <iframe id="modalIframe" src="" class="flex-grow w-full border-none rounded-b-xl"></iframe>
+  </div>
+</div>
+
+<script>
+  // Basic calendar data and logic
+  const calendarContent = document.getElementById('calendarContent');
+
+  // State for calendar
+  const state = {
+    currentDate: new Date(),
+    selectedDate: null,
+    currentView: 'month', // month, week, day, tasks
+  };
+
+  // Names and constants
+  const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = [
+    'January','February','March','April','May','June',
+    'July','August','September','October','November','December'
+  ];
+
+  // Event handlers for navigation buttons
+  document.getElementById('todayBtn').addEventListener('click', () => {
+    state.currentDate = new Date();
+    renderCurrentView();
+  });
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    if(state.currentView === 'month'){
+      state.currentDate.setMonth(state.currentDate.getMonth() - 1);
+    } else if(state.currentView === 'week'){
+      state.currentDate.setDate(state.currentDate.getDate() - 7);
+    } else if(state.currentView === 'day'){
+      state.currentDate.setDate(state.currentDate.getDate() - 1);
+    }
+    renderCurrentView();
+  });
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    if(state.currentView === 'month'){
+      state.currentDate.setMonth(state.currentDate.getMonth() + 1);
+    } else if(state.currentView === 'week'){
+      state.currentDate.setDate(state.currentDate.getDate() + 7);
+    } else if(state.currentView === 'day'){
+      state.currentDate.setDate(state.currentDate.getDate() + 1);
+    }
+    renderCurrentView();
+  });
+
+  // Main view icon buttons
+  const viewButtons = {
+    month: document.getElementById('monthViewBtn'),
+    week: document.getElementById('weekViewBtn'),
+    day: document.getElementById('dayViewBtn'),
+    tasks: document.getElementById('tasksBtn'),
+  };
+
+  for(let v in viewButtons){
+    viewButtons[v].addEventListener('click', () => {
+      state.currentView = v;
+      // Update active button styling
+      for(let b in viewButtons) {
+        viewButtons[b].classList.toggle('active', b === v);
+      }
+      renderCurrentView();
+    });
+  }
+
+  // Modal Elements
+  const tabModal = document.getElementById('tabModal');
+  const modalIframe = document.getElementById('modalIframe');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  
+  modalCloseBtn.addEventListener('click', () => {
+    tabModal.classList.add('hidden');
+    modalIframe.src = '';
+  });
+
+  // Function to format date to YYYY-MM-DD
+  function formatDate(date){
+    return date.toISOString().slice(0,10);
+  }
+
+  // Render Month View
+  function renderMonthView() {
+    const date = new Date(state.currentDate);
+    const year = date.getFullYear();
+    const month = date.getMonth();
+
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const firstWeekDay = firstDay.getDay();
+    const daysInMonth = lastDay.getDate();
+
+    // Header with month and year
+    let html = `<div class="mb-4 flex justify-between items-center">
+      <h2 class="text-2xl font-bold select-none">${months[month]} ${year}</h2>
+      <button id="openMonthInfo" class="icon-button bg-violet-700/30 hover:bg-violet-700/60 text-white rounded-md px-4 py-1 text-sm">What is Month View?</button>
+    </div>`;
+
+    // Weekdays header
+    html += `<div class="grid grid-cols-7 text-center text-violet-400 font-semibold select-none mb-2">
+      ${weekdays.map(day => `<div class="py-2">${day}</div>`).join('')}
+    </div>`;
+
+    // Days grid (42 cells for full 6-week view)
+    html += `<div class="grid grid-cols-7 gap-1">`;
+    // Fill empty days before month starts
+    for(let i=0; i<firstWeekDay; i++) {
+      html += `<div></div>`;
+    }
+    // Actual days
+    for(let day=1; day<=daysInMonth; day++) {
+      const thisDate = new Date(year, month, day);
+      const isToday = formatDate(thisDate) === formatDate(new Date());
+      const isSelected = state.selectedDate && formatDate(thisDate) === formatDate(state.selectedDate);
+
+      html += `
+        <div class="calendar-day rounded-lg p-3 text-center ${isSelected ? 'selected' : ''} ${isToday ? 'border-2 border-violet-600' : 'border border-transparent'}"
+          data-date="${formatDate(thisDate)}" title="Click to select ${months[month]} ${day}, ${year}"
+          tabindex="0"
+        >
+          <div class="font-medium">${day}</div>
+        </div>
+      `;
+    }
+    // Fill remaining empty cells to end grid 42 cells total
+    const totalCells = firstWeekDay + daysInMonth;
+    for(let i=totalCells; i<42; i++) {
+      html += `<div></div>`;
+    }
+    html += `</div>`;
+
+    calendarContent.innerHTML = html;
+
+    // Add click event listeners for days
+    calendarContent.querySelectorAll('.calendar-day').forEach(dayEl => {
+      dayEl.addEventListener('click', () => {
+        const selected = dayEl.getAttribute('data-date');
+        state.selectedDate = new Date(selected);
+        renderCurrentView();
+      });
+      dayEl.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          dayEl.click();
+        }
+      });
+    });
+
+    // Button to open info tab modal
+    document.getElementById('openMonthInfo').addEventListener('click', () => {
+      openTabModal('https://en.wikipedia.org/wiki/Calendar_month');
+    });
+  }
+
+  // Render Week View
+  function renderWeekView() {
+    const date = new Date(state.currentDate);
+    const year = date.getFullYear();
+
+    // Calculate start of week (Sunday)
+    const dayOfWeek = date.getDay();
+    const startOfWeek = new Date(date);
+    startOfWeek.setDate(date.getDate() - dayOfWeek);
+
+    // Build week dates array
+    let weekDates = [];
+    for(let i=0; i<7; i++) {
+      let d = new Date(startOfWeek);
+      d.setDate(d.getDate() + i);
+      weekDates.push(d);
+    }
+
+    // Header
+    let html = `<div class="mb-4 flex justify-between items-center">
+      <h2 class="text-2xl font-bold select-none">
+        Week of ${months[startOfWeek.getMonth()]} ${startOfWeek.getDate()}, ${startOfWeek.getFullYear()}
+      </h2>
+      <button id="openWeekInfo" class="icon-button bg-violet-700/30 hover:bg-violet-700/60 text-white rounded-md px-4 py-1 text-sm">What is Week View?</button>
+    </div>`;
+
+    // Horizontal scrollable days with time slots for events (mock)
+    html += `
+      <div class="overflow-x-auto scrollbar-hide border border-violet-700 rounded-lg grid grid-flow-col auto-cols-max gap-2 py-2 px-1">
+        ${weekDates.map(d => `
+          <div class="min-w-[120px] bg-[#2a2a2a] rounded-md p-3 flex flex-col items-center">
+            <div class="text-violet-400 font-semibold text-center select-none">
+              ${weekdays[d.getDay()]}<br />${d.getDate()}
+            </div>
+            <div class="flex-grow mt-2 w-full text-sm overflow-auto max-h-[250px] no-scrollbar">
+              <!-- mock events -->
+              <div class="bg-violet-700/60 rounded-md p-1 mb-2 hover:bg-violet-700 cursor-pointer" title="Meeting with Team">Meeting 10am</div>
+              <div class="bg-violet-700/40 rounded-md p-1 mb-2 hover:bg-violet-700 cursor-pointer opacity-70" title="Lunch Break">Lunch 12pm</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    calendarContent.innerHTML = html;
+
+    // Button to open info tab modal
+    document.getElementById('openWeekInfo').addEventListener('click', () => {
+      openTabModal('https://en.wikipedia.org/wiki/Week');
+    });
+  }
+
+  // Render Day View
+  function renderDayView() {
+    const date = new Date(state.currentDate);
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+
+    // Header
+    let html = `<div class="mb-4 flex justify-between items-center">
+      <h2 class="text-2xl font-bold select-none">${weekdays[date.getDay()]}, ${months[month]} ${day}, ${year}</h2>
+      <button id="openDayInfo" class="icon-button bg-violet-700/30 hover:bg-violet-700/60 text-white rounded-md px-4 py-1 text-sm">What is Day View?</button>
+    </div>`;
+
+    html += `<div class="grid grid-rows-24 gap-1 max-h-[600px] overflow-y-auto text-sm font-mono select-none border border-violet-700 rounded-lg p-4 bg-[#2a2a2a]">
+      ${Array.from({length:24}).map((_, hour) => {
+        const timeLabel = hour < 12 ? `${hour || 12} AM` : `${hour === 12 ? 12 : hour - 12} PM`;
+        // Mock event at 14:00 and 9:00
+        const eventHtml = (hour === 9) ? `<div class="bg-violet-700 rounded p-1 mt-[-0.2rem] mb-1 cursor-pointer hover:bg-violet-600" title="Breakfast Meeting at 9 AM">Breakfast Meeting</div>` :
+                          (hour === 14) ? `<div class="bg-violet-700 rounded p-1 mt-[-0.2rem] mb-1 cursor-pointer hover:bg-violet-600" title="Project Review at 2 PM">Project Review</div>` : '';
+        return `
+          <div class="flex items-center gap-2 border-b border-violet-900 py-1 px-2">
+            <div class="w-16 text-violet-400">${timeLabel}</div>
+            <div class="flex-grow">${eventHtml}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>`;
+
+    calendarContent.innerHTML = html;
+
+    // Button to open info tab modal
+    document.getElementById('openDayInfo').addEventListener('click', () => {
+      openTabModal('https://en.wikipedia.org/wiki/Day');
+    });
+  }
+
+  // Render Tasks/Notes View
+  function renderTasksView() {
+    // For demonstration, a simple task list with add/edit
+    let tasks = JSON.parse(localStorage.getItem('calendarTasks') || '[]');
+
+    let html = `<div class="mb-4 flex justify-between items-center">
+      <h2 class="text-2xl font-bold select-none">Tasks & Notes</h2>
+      <button id="openTasksInfo" class="icon-button bg-violet-700/30 hover:bg-violet-700/60 text-white rounded-md px-4 py-1 text-sm">What is Tasks View?</button>
+    </div>`;
+
+    html += `
+      <div class="flex flex-col gap-4">
+        <form id="addTaskForm" class="flex gap-2">
+          <input type="text" id="taskInput" placeholder="Add new task..." class="flex-grow rounded-md px-3 py-2 text-black focus:outline-none" required />
+          <button type="submit" class="bg-violet-700 hover:bg-violet-800 text-white rounded-md px-4">Add</button>
+        </form>
+        <ul id="taskList" class="max-h-[400px] overflow-auto scrollbar-hide">
+          ${tasks.map((task, i) => `
+            <li data-index="${i}" class="bg-[#2a2a2a] rounded-md p-3 flex justify-between items-center">
+              <span>${task}</span>
+              <button class="deleteTaskBtn text-violet-400 hover:text-violet-600" aria-label="Delete task">&#10006;</button>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    `;
+
+    calendarContent.innerHTML = html;
+
+    document.getElementById('openTasksInfo').addEventListener('click', () => {
+      openTabModal('https://en.wikipedia.org/wiki/To-do_list');
+    });
+
+    // Add & Delete task handlers
+    const addTaskForm = document.getElementById('addTaskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    addTaskForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if(taskInput.value.trim() !== ''){
+        tasks.push(taskInput.value.trim());
+        localStorage.setItem('calendarTasks', JSON.stringify(tasks));
+        taskInput.value = '';
+        renderTasksView();
+      }
+    });
+
+    taskList.querySelectorAll('.deleteTaskBtn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const li = e.target.closest('li');
+        const index = li.getAttribute('data-index');
+        tasks.splice(index, 1);
+        localStorage.setItem('calendarTasks', JSON.stringify(tasks));
+        renderTasksView();
+      });
+    });
+  }
+
+  // Render the current view based on state
+  function renderCurrentView(){
+    if(state.currentView === 'month'){
+      renderMonthView();
+    } else if(state.currentView === 'week'){
+      renderWeekView();
+    } else if(state.currentView === 'day'){
+      renderDayView();
+    } else if(state.currentView === 'tasks'){
+      renderTasksView();
+    }
+  }
+
+  // Open tab modal with external link inside iframe
+  function openTabModal(url){
+    modalIframe.src = url;
+    tabModal.classList.remove('hidden');
+  }
+
+  // Initial render
+  renderCurrentView();
+
+</script>
+
+</body>
+</html>
+
