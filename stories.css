@@ -9,6 +9,14 @@
   --story-ring-c: #7c3aed;
 }
 
+/* Independente do reset da página (Tailwind, normalize, etc.). */
+.stories-bar,
+.stories-bar *,
+.stories-viewer,
+.stories-viewer * {
+  box-sizing: border-box;
+}
+
 /* ---------- Barra de stories ---------- */
 
 .stories-bar {
@@ -82,6 +90,28 @@
   color: #fff;
   letter-spacing: 0.02em;
   object-fit: cover;
+}
+
+/* Avatar com imagem (logo da marca) */
+.story-bubble__ring,
+.story-bubble__avatar,
+.story-header__avatar {
+  min-width: 0;
+  min-height: 0;
+}
+.story-bubble__avatar.is-image {
+  padding: 11px;
+  overflow: hidden;
+}
+.story-header__avatar.is-image {
+  padding: 6px;
+  overflow: hidden;
+}
+.story-bubble__avatar img,
+.story-header__avatar img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .story-bubble__label {
@@ -217,6 +247,21 @@
     opacity: 0;
     transform: translateY(14px);
   }
+}
+
+/* Logo da marca sobre a foto */
+.story-card__logo {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 14px;
+  padding: 0.7rem 1.1rem;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+.story-card__logo img {
+  height: 30px;
+  width: auto;
+  display: block;
 }
 
 .story-card__kicker {

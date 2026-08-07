@@ -29,37 +29,19 @@
   // ---------------------------------------------------------
   const GROUPS = [
     {
-      id: 'inpasa',
-      user: 'inpasa.brasil',
-      initials: 'IB',
-      avatar: 'linear-gradient(135deg, #f0a640, #d63c8f)',
-      postedAt: Date.now() - 2 * h,
+      id: 'solver',
+      user: 'solver',
+      initials: 'S',
+      avatarImage: 'assets/solver-marca.png',
+      avatar: '#ffffff',
+      postedAt: Date.now() - 30 * 60e3,
       items: [
         {
-          id: 'inpasa-1',
-          background:
-            'radial-gradient(120% 90% at 50% 20%, #f4f4f5 0%, #cbd5e1 45%, #1f2937 100%)',
-          arc: 'br',
-          kicker: 'Palestra',
-          title: 'Benefícios Práticos do DDGS FortiPro Inpasa na produção de leite.',
-          badge: 'Com o Professor Renato Palma Nogueira.',
-        },
-        {
-          id: 'inpasa-2',
-          background:
-            'linear-gradient(160deg, #0f172a 0%, #1e3a5f 55%, #f0a640 160%)',
-          arc: 'tl',
-          kicker: 'Bastidores',
-          title: 'Estande cheio no segundo dia de feira.',
-          badge: 'Passa lá no pavilhão 3.',
-          duration: 6000,
-        },
-        {
-          id: 'inpasa-3',
-          background: 'linear-gradient(200deg, #7c3aed 0%, #1e1b4b 60%, #000 100%)',
-          kicker: 'Amanhã',
-          title: 'Mesa redonda sobre nutrição animal, às 16h.',
-          badge: 'Salvar no calendário.',
+          // Foto principal + logo. Nada mais do informativo.
+          id: 'solver-1',
+          image: 'assets/foto-principal.jpg',
+          logo: 'assets/solver-logo.png',
+          duration: 7000,
         },
       ],
     },
@@ -169,9 +151,13 @@
                 data-seen="${groupSeen(group)}"
                 aria-label="Ver stories de ${esc(group.user)}">
           <span class="story-bubble__ring">
-            <span class="story-bubble__avatar" style="background:${esc(group.avatar)}">${esc(
-        group.initials
-      )}</span>
+            <span class="story-bubble__avatar${
+              group.avatarImage ? ' is-image' : ''
+            }" style="background:${esc(group.avatar)}">${
+        group.avatarImage
+          ? `<img src="${esc(group.avatarImage)}" alt="" />`
+          : esc(group.initials)
+      }</span>
           </span>
           <span class="story-bubble__label">${esc(group.user)}</span>
         </button>`
@@ -280,7 +266,10 @@
     const group = currentGroup();
     const item = currentItem();
 
-    els.media.style.background = item.background;
+    els.media.style.background = item.image ? '#000' : item.background;
+    if (item.image) {
+      els.media.style.backgroundImage = 'url("' + encodeURI(item.image) + '")';
+    }
     els.media.style.backgroundSize = 'cover';
     els.media.style.backgroundPosition = 'center';
 
@@ -294,12 +283,20 @@
       : '';
 
     els.caption.innerHTML = [
+      item.logo
+        ? `<span class="story-card__logo"><img src="${esc(item.logo)}" alt="${esc(
+            group.user
+          )}" /></span>`
+        : '',
       item.kicker ? `<span class="story-card__kicker">${esc(item.kicker)}</span>` : '',
       item.title ? `<h3 class="story-card__title">${esc(item.title)}</h3>` : '',
       item.badge ? `<span class="story-card__badge">${esc(item.badge)}</span>` : '',
     ].join('');
 
-    els.avatar.textContent = group.initials;
+    els.avatar.innerHTML = group.avatarImage
+      ? `<img src="${esc(group.avatarImage)}" alt="" />`
+      : esc(group.initials);
+    els.avatar.classList.toggle('is-image', Boolean(group.avatarImage));
     els.avatar.style.background = group.avatar;
     els.user.textContent = group.user;
     els.time.textContent = relativeTime(group.postedAt);
