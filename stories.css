@@ -1,0 +1,450 @@
+/* =========================================================
+   Stories interativos — barra de destaques + visualizador
+   ========================================================= */
+
+:root {
+  --story-accent: #f0a640;
+  --story-ring-a: #f0a640;
+  --story-ring-b: #d63c8f;
+  --story-ring-c: #7c3aed;
+}
+
+/* ---------- Barra de stories ---------- */
+
+.stories-bar {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.stories-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.story-bubble {
+  flex: 0 0 auto;
+  width: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #d4d4d8;
+  font: inherit;
+}
+
+.story-bubble__ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(
+    from 210deg,
+    var(--story-ring-a),
+    var(--story-ring-b),
+    var(--story-ring-c),
+    var(--story-ring-a)
+  );
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.story-bubble[data-seen='true'] .story-bubble__ring {
+  background: #3f3f46;
+}
+
+.story-bubble:hover .story-bubble__ring,
+.story-bubble:focus-visible .story-bubble__ring {
+  transform: scale(1.06);
+  filter: brightness(1.12);
+}
+
+.story-bubble:focus-visible {
+  outline: none;
+}
+.story-bubble:focus-visible .story-bubble__ring {
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.6);
+}
+
+.story-bubble__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #121212;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+  object-fit: cover;
+}
+
+.story-bubble__label {
+  max-width: 100%;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ---------- Visualizador ---------- */
+
+.stories-viewer[hidden] {
+  display: none;
+}
+
+.stories-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(6px);
+  animation: story-fade 0.18s ease-out;
+}
+
+@keyframes story-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.story-card {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  touch-action: none;
+  user-select: none;
+}
+
+/* No desktop, o story vira um "celular" centralizado. */
+@media (min-width: 640px) {
+  .story-card {
+    width: 430px;
+    height: min(94vh, calc(430px * 16 / 9));
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+  }
+}
+
+/* Mídia */
+
+.story-card__media {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: story-zoom 6s ease-out forwards;
+}
+
+@keyframes story-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.story-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0) 22%,
+    rgba(0, 0, 0, 0) 55%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+/* Curva decorativa (igual à do exemplo) */
+.story-card__arc {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 3px solid var(--story-accent);
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-radius: 0 0 46px 0;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.story-card__arc--br {
+  right: 8%;
+  bottom: 12%;
+}
+.story-card__arc--tl {
+  left: 10%;
+  top: 16%;
+  transform: rotate(180deg);
+}
+
+/* Legenda */
+
+.story-card__caption {
+  position: absolute;
+  left: 6%;
+  right: 12%;
+  bottom: 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  animation: story-rise 0.4s ease-out both;
+}
+
+@keyframes story-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.story-card__kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--story-accent);
+  text-transform: uppercase;
+}
+
+.story-card__title {
+  font-size: 1.6rem;
+  line-height: 1.22;
+  font-weight: 600;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.story-card__badge {
+  background: var(--story-accent);
+  color: #1e3a5f;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+}
+
+/* Topo: progresso + cabeçalho */
+
+.story-card__top {
+  position: relative;
+  z-index: 3;
+  padding: 0.6rem 0.75rem 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent);
+}
+
+.story-progress {
+  display: flex;
+  gap: 3px;
+}
+
+.story-progress__bar {
+  flex: 1;
+  height: 2.5px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+
+.story-progress__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.story-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.15rem;
+}
+
+.story-header__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.story-header__user {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.story-header__time {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.story-header__spacer {
+  flex: 1;
+}
+
+.story-icon-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  padding: 0.35rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.story-icon-btn:hover,
+.story-icon-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+/* Zonas de toque */
+
+.story-zones {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+}
+
+.story-zone {
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.story-zone:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: -6px;
+}
+.story-zone--prev {
+  flex: 0 0 32%;
+}
+.story-zone--next {
+  flex: 1;
+}
+
+/* Rodapé */
+
+.story-card__footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem 1rem;
+}
+
+.story-reply {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  color: #fff;
+  font-size: 0.95rem;
+}
+.story-reply::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+.story-reply:focus {
+  outline: none;
+  border-color: #fff;
+}
+
+.story-like.is-liked svg {
+  fill: #ef4444;
+  stroke: #ef4444;
+  animation: story-pop 0.35s ease-out;
+}
+
+@keyframes story-pop {
+  40% {
+    transform: scale(1.35);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Estado pausado */
+
+.story-card.is-paused .story-card__top,
+.story-card.is-paused .story-card__footer,
+.story-card.is-paused .story-card__caption {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+/* Aviso flutuante */
+
+.story-toast {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 5.5rem;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.92);
+  color: #18181b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  animation: story-toast 2.2s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes story-toast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  12%,
+  75% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-card__media,
+  .story-card__caption,
+  .stories-viewer {
+    animation: none;
+  }
+}
