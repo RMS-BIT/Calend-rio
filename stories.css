@@ -249,19 +249,26 @@
   }
 }
 
-/* Logo da marca sobre a foto */
-.story-card__logo {
-  display: inline-flex;
-  align-items: center;
-  background: #fff;
-  border-radius: 14px;
-  padding: 0.7rem 1.1rem;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
-}
+/* Logo da marca sobre a foto — sem fundo, só o traço */
 .story-card__logo img {
-  height: 30px;
+  height: 38px;
   width: auto;
   display: block;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+}
+
+/* Produto recortado (informativo) */
+.story-card__product {
+  position: absolute;
+  left: 50%;
+  top: 11%;
+  height: 46%;
+  width: auto;
+  max-width: 84%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 26px 46px rgba(0, 0, 0, 0.55));
+  animation: story-rise 0.5s ease-out both;
 }
 
 .story-card__kicker {

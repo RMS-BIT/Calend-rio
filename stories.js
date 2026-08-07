@@ -37,10 +37,21 @@
       postedAt: Date.now() - 30 * 60e3,
       items: [
         {
-          // Foto principal + logo. Nada mais do informativo.
+          // Foto principal + logo.
           id: 'solver-1',
           image: 'assets/foto-principal.jpg',
-          logo: 'assets/solver-logo.png',
+          logo: 'assets/solver-logo-branca.png',
+          duration: 7000,
+        },
+        {
+          // Informativo do equipamento: aparelho recortado do fundo branco.
+          id: 'solver-2',
+          background: 'linear-gradient(165deg, #0d4491 0%, #0a2c5e 55%, #061a38 100%)',
+          product: 'assets/csi2130.png',
+          logo: 'assets/solver-logo-branca.png',
+          kicker: 'CSI 2130 — Emerson',
+          title: 'Precisão que gera confiança.',
+          badge: 'Analisador de Vibração',
           duration: 7000,
         },
       ],
@@ -278,9 +289,13 @@
     void els.media.offsetWidth;
     els.media.style.animation = '';
 
-    els.media.innerHTML = item.arc
-      ? `<span class="story-card__arc story-card__arc--${esc(item.arc)}"></span>`
-      : '';
+    els.media.innerHTML =
+      (item.arc ? `<span class="story-card__arc story-card__arc--${esc(item.arc)}"></span>` : '') +
+      (item.product
+        ? `<img class="story-card__product" src="${esc(item.product)}" alt="${esc(
+            item.kicker || item.title || ''
+          )}" />`
+        : '');
 
     els.caption.innerHTML = [
       item.logo
