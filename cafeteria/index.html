@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Café da Esquina — cafeteria de bairro</title>
+<meta name="description" content="Café da Esquina: cafeteria de bairro com torra semanal, pães da casa e mesa na calçada. Página de demonstração." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="estilo.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav__interno">
+    <a class="marca" href="#topo" aria-label="Café da Esquina, início">
+      <span class="marca__icone" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M6 12h17v8a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7v-8Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M23 14h2.5a3.5 3.5 0 0 1 0 7H23" stroke="currentColor" stroke-width="2.2"/><path d="M11 3c-1.6 1.8-1.6 3.2 0 5m5-5c-1.6 1.8-1.6 3.2 0 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="marca__texto">Café <em>da Esquina</em></span>
+    </a>
+
+    <nav class="nav__links" id="menuNav" aria-label="Navegação principal">
+      <a href="#sobre">A casa</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#visita">Onde e quando</a>
+      <a class="botao botao--pequeno" href="#visita">Reservar mesa</a>
+    </nav>
+
+    <button class="nav__sanduiche" id="botaoMenu" aria-expanded="false" aria-controls="menuNav" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="topo">
+  <div class="hero__brilho" aria-hidden="true"></div>
+  <div class="graos" id="graos" aria-hidden="true"></div>
+
+  <div class="hero__grade">
+    <div class="hero__texto">
+      <p class="tag" data-revelar>
+        <span class="tag__ponto"></span> Rua das Acácias, 214 — bairro Jardim Bela Vista
+      </p>
+
+      <h1 class="titulo">
+        <span class="linha"><span>Um café</span></span>
+        <span class="linha"><span>feito <em>na esquina</em></span></span>
+        <span class="linha"><span>de casa.</span></span>
+      </h1>
+
+      <p class="hero__sub" data-revelar data-atraso="140">
+        Torramos toda terça, abrimos as portas às sete e sabemos o seu pedido
+        de cor. Sem senha, sem pressa, sem copo descartável.
+      </p>
+
+      <div class="hero__acoes" data-revelar data-atraso="240">
+        <a class="botao" href="#cardapio">Ver o cardápio</a>
+        <a class="botao botao--vazado" href="#visita">
+          <span class="ponto-vivo" id="pontoVivo" aria-hidden="true"></span>
+          <span id="statusHero">Conferir horários</span>
+        </a>
+      </div>
+
+      <dl class="numeros" data-revelar data-atraso="340">
+        <div><dt>anos na mesma esquina</dt><dd><span class="contador" data-ate="12">0</span></dd></div>
+        <div><dt>produtores parceiros</dt><dd><span class="contador" data-ate="6">0</span></dd></div>
+        <div><dt>receitas na casa</dt><dd><span class="contador" data-ate="42">0</span></dd></div>
+      </dl>
+    </div>
+
+    <!-- Xícara animada -->
+    <div class="hero__arte" data-revelar data-atraso="120">
+      <div class="palco" id="palco">
+        <div class="anel anel--1" aria-hidden="true"></div>
+        <div class="anel anel--2" aria-hidden="true"></div>
+        <div class="disco" aria-hidden="true"></div>
+
+        <div class="vapor" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <svg class="xicara" viewBox="0 0 260 230" role="img" aria-label="Ilustração de uma xícara de café fumegante">
+          <ellipse cx="124" cy="203" rx="86" ry="13" fill="rgba(43,27,18,.18)"/>
+          <path d="M186 96h20a30 30 0 0 1 0 60h-20" fill="none" stroke="#F7F0E6" stroke-width="13" stroke-linecap="round"/>
+          <path d="M186 96h20a30 30 0 0 1 0 60h-20" fill="none" stroke="rgba(43,27,18,.22)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M54 84h134v58c0 34-26 56-60 56h-14c-34 0-60-22-60-56V84Z" fill="#FFFDF9"/>
+          <path d="M54 84h134v58c0 34-26 56-60 56h-14c-34 0-60-22-60-56V84Z" fill="url(#sombraCopo)"/>
+          <ellipse cx="121" cy="84" rx="67" ry="17" fill="#EADFCE"/>
+          <ellipse class="liquido" cx="121" cy="86" rx="59" ry="14" fill="url(#cafe)"/>
+          <ellipse class="creme" cx="110" cy="84" rx="20" ry="5" fill="rgba(247,240,230,.55)"/>
+          <rect x="54" y="150" width="134" height="9" fill="rgba(43,27,18,.08)"/>
+          <ellipse cx="122" cy="199" rx="76" ry="15" fill="#F2E6D6"/>
+          <ellipse cx="122" cy="195" rx="76" ry="15" fill="#FFFDF9"/>
+          <defs>
+            <linearGradient id="sombraCopo" x1="54" y1="84" x2="188" y2="198" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2B1B12" stop-opacity="0"/><stop offset="1" stop-color="#2B1B12" stop-opacity=".16"/>
+            </linearGradient>
+            <radialGradient id="cafe" cx=".38" cy=".3" r=".9">
+              <stop stop-color="#7A4A26"/><stop offset=".55" stop-color="#4A2E1E"/><stop offset="1" stop-color="#2B1B12"/>
+            </radialGradient>
+          </defs>
+        </svg>
+
+        <div class="etiqueta etiqueta--a">torra da semana<strong>Bourbon amarelo</strong></div>
+        <div class="etiqueta etiqueta--b">coado no balcão<strong>desde 2014</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="rolar" href="#sobre" aria-label="Rolar para a próxima seção">
+    <span class="rolar__linha" aria-hidden="true"></span>
+    role para descer
+  </a>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="faixa" aria-hidden="true">
+  <div class="faixa__trilho">
+    <span>espresso curto</span><span>✳</span><span>coado do dia</span><span>✳</span><span>pão na chapa</span><span>✳</span>
+    <span>bolo de fubá cremoso</span><span>✳</span><span>cold brew</span><span>✳</span><span>cappuccino</span><span>✳</span>
+    <span>espresso curto</span><span>✳</span><span>coado do dia</span><span>✳</span><span>pão na chapa</span><span>✳</span>
+    <span>bolo de fubá cremoso</span><span>✳</span><span>cold brew</span><span>✳</span><span>cappuccino</span><span>✳</span>
+  </div>
+</div>
+
+<!-- ================= SOBRE ================= -->
+<section class="secao sobre" id="sobre">
+  <div class="secao__interno sobre__grade">
+    <div class="sobre__visual" data-revelar>
+      <div class="cartao-foto parallax" data-velocidade="0.06">
+        <svg class="fachada" viewBox="0 0 400 460" preserveAspectRatio="xMidYMid meet" role="img"
+             aria-label="Ilustração da fachada da cafeteria: toldo listrado, vitrine iluminada, placa pendurada e uma mesa na calçada">
+          <defs>
+            <linearGradient id="parede" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6b4227"/><stop offset="1" stop-color="#2b1b12"/>
+            </linearGradient>
+            <linearGradient id="luz" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffdda6"/><stop offset="1" stop-color="#e9ad60"/>
+            </linearGradient>
+            <radialGradient id="poca" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffd694" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#ffd694" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="recorteToldo">
+              <path d="M18 98h364v40a18 18 0 0 1-36 0 18 18 0 0 1-36 0 18 18 0 0 1-36 0 18 18 0 0 1-36 0
+                       18 18 0 0 1-36 0 18 18 0 0 1-36 0 18 18 0 0 1-36 0 18 18 0 0 1-36 0
+                       18 18 0 0 1-36 0 18 18 0 0 1-36 0Z"/>
+            </clipPath>
+          </defs>
+
+          <rect width="400" height="460" fill="url(#parede)"/>
+
+          <!-- calçada -->
+          <rect y="384" width="400" height="76" fill="#c29e70"/>
+          <rect y="384" width="400" height="5" fill="#dcbc93"/>
+          <ellipse cx="132" cy="400" rx="118" ry="26" fill="url(#poca)"/>
+          <ellipse cx="296" cy="400" rx="70" ry="18" fill="url(#poca)" opacity=".7"/>
+
+          <!-- fachada -->
+          <rect x="22" y="132" width="356" height="252" fill="#3f2617"/>
+          <rect x="22" y="132" width="356" height="8" fill="#583823"/>
+
+          <!-- vitrine -->
+          <g class="vitrine">
+            <rect x="46" y="172" width="170" height="150" rx="5" fill="url(#luz)"/>
+            <rect x="46" y="286" width="170" height="36" fill="#a86f34" opacity=".55"/>
+            <rect x="92" y="248" width="58" height="38" rx="4" fill="#6b4227" opacity=".6"/>
+            <rect x="160" y="262" width="12" height="24" rx="2" fill="#6b4227" opacity=".5"/>
+            <rect x="176" y="266" width="12" height="20" rx="2" fill="#6b4227" opacity=".5"/>
+            <circle class="lampada" cx="76" cy="200" r="6" fill="#fff4dd"/>
+            <circle class="lampada lampada--2" cx="186" cy="196" r="6" fill="#fff4dd"/>
+            <path d="M76 172v22M186 172v18" stroke="#6b4227" stroke-width="2" opacity=".6"/>
+          </g>
+          <rect x="46" y="172" width="170" height="150" rx="5" fill="none" stroke="#24150e" stroke-width="8"/>
+          <path d="M131 172v150M46 244h170" stroke="#24150e" stroke-width="5"/>
+
+          <!-- porta -->
+          <rect x="248" y="172" width="98" height="212" rx="5" fill="#24150e"/>
+          <rect x="259" y="184" width="76" height="116" rx="3" fill="url(#luz)" opacity=".9"/>
+          <rect x="259" y="312" width="76" height="60" rx="3" fill="#3f2617"/>
+          <circle cx="268" cy="290" r="4" fill="#e3b076"/>
+
+          <!-- toldo -->
+          <g clip-path="url(#recorteToldo)">
+            <rect x="18" y="96" width="364" height="64" fill="#f2e6d6"/>
+            <g fill="#c98a4b">
+              <rect x="18"  y="96" width="36" height="64"/>
+              <rect x="90"  y="96" width="36" height="64"/>
+              <rect x="162" y="96" width="36" height="64"/>
+              <rect x="234" y="96" width="36" height="64"/>
+              <rect x="306" y="96" width="36" height="64"/>
+            </g>
+            <rect x="18" y="96" width="364" height="64" fill="url(#parede)" opacity=".18"/>
+          </g>
+          <rect x="14" y="90" width="372" height="12" rx="6" fill="#2b1b12"/>
+
+          <!-- placa pendurada -->
+          <g class="tabuleta">
+            <path d="M330 102v16" stroke="#2b1b12" stroke-width="4"/>
+            <rect x="296" y="118" width="70" height="46" rx="8" fill="#2b1b12"/>
+            <rect x="301" y="123" width="60" height="36" rx="5" fill="none" stroke="#e3b076" stroke-width="1.6"/>
+            <text x="331" y="146" text-anchor="middle" fill="#f7f0e6"
+                  font-family="Inter, sans-serif" font-size="13" letter-spacing="1.4">ABERTO</text>
+          </g>
+
+          <!-- mesa na calçada -->
+          <g class="mobilia" fill="#24150e" opacity=".85">
+            <rect x="96" y="352" width="4" height="32"/>
+            <ellipse cx="98" cy="350" rx="30" ry="7"/>
+            <rect x="82" y="382" width="32" height="3" rx="1.5"/>
+            <path d="M150 332h4v52h-4zM138 352h28v4h-28zM138 382h4v-30h-4z"/>
+            <path d="M44 332h4v52h-4zM32 352h28v4H32zM56 382h4v-30h-4z"/>
+          </g>
+          <g class="xicara-mesa">
+            <rect x="90" y="338" width="14" height="11" rx="2.5" fill="#f7f0e6"/>
+            <ellipse cx="97" cy="338" rx="7" ry="2.4" fill="#e3b076"/>
+            <g class="vapor-svg" fill="none" stroke="#f7f0e6" stroke-width="2" stroke-linecap="round" opacity=".55">
+              <path d="M94 332c-3-5 3-7 0-12"/>
+              <path d="M101 332c-3-5 3-7 0-12"/>
+            </g>
+          </g>
+
+          <!-- vaso de planta -->
+          <g>
+            <path d="M356 384v-22h22v22z" fill="#8a5a33"/>
+            <path d="M367 362c-10-6-12-18-6-26 6 8 6 18 6 26Zm0 0c9-5 12-16 7-24-6 7-7 16-7 24Z" fill="#5b7553"/>
+          </g>
+        </svg>
+        <p class="cartao-foto__legenda">o balcão às 7h03</p>
+      </div>
+
+      <div class="selo parallax" data-velocidade="-0.1">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path id="curva" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0" fill="none"/>
+          <text><textPath href="#curva" textLength="213" lengthAdjust="spacing">torra semanal · moagem na hora ·</textPath></text>
+        </svg>
+        <span aria-hidden="true">☕</span>
+      </div>
+    </div>
+
+    <div class="sobre__texto">
+      <p class="rotulo" data-revelar>A casa</p>
+      <h2 class="titulo-secao" data-revelar data-atraso="60">
+        Cabe quinze pessoas. <em>Erra por três</em> quando chove.
+      </h2>
+      <p data-revelar data-atraso="120">
+        Começou como um balcão de três metros dividido com a padaria do seu Aldo.
+        Hoje são duas mesas na calçada, um moinho barulhento e uma lista de nomes
+        na parede: quem toma sem açúcar, quem toma no canto.
+      </p>
+      <p data-revelar data-atraso="180">
+        Compramos o grão de seis produtores, torramos toda terça e moemos na hora
+        do pedido. O leite vem do sítio vizinho. O pão sai às 6h40.
+      </p>
+
+      <ul class="lista-marcas">
+        <li data-revelar data-atraso="220"><span>01</span> Torra da semana anunciada na lousa, sempre com a origem.</li>
+        <li data-revelar data-atraso="280"><span>02</span> Traga a sua caneca e o refil sai com desconto.</li>
+        <li data-revelar data-atraso="340"><span>03</span> Cachorro na calçada ganha água gelada e carinho.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARDÁPIO ================= -->
+<section class="secao cardapio" id="cardapio">
+  <div class="secao__interno">
+    <header class="cabecalho-secao">
+      <p class="rotulo" data-revelar>Cardápio</p>
+      <h2 class="titulo-secao" data-revelar data-atraso="60">O que sai do balcão</h2>
+      <p class="cabecalho-secao__sub" data-revelar data-atraso="120">
+        Preços de demonstração. A lousa da parede manda mais do que esta página.
+      </p>
+
+      <div class="filtros" role="tablist" aria-label="Filtrar cardápio" data-revelar data-atraso="180">
+        <button class="filtro ativo" role="tab" aria-selected="true" data-filtro="tudo">Tudo</button>
+        <button class="filtro" role="tab" aria-selected="false" data-filtro="cafe">Café</button>
+        <button class="filtro" role="tab" aria-selected="false" data-filtro="doce">Doces</button>
+        <button class="filtro" role="tab" aria-selected="false" data-filtro="salgado">Salgados</button>
+      </div>
+    </header>
+
+    <div class="grade-menu" id="gradeMenu">
+      <article class="item" data-tipo="cafe" data-revelar>
+        <div class="item__topo"><h3>Espresso curto</h3><span class="preco">R$ 6</span></div>
+        <p>Bourbon amarelo, 25 ml, xícara quente. O termômetro da casa.</p>
+        <span class="item__marca" aria-hidden="true">01</span>
+      </article>
+      <article class="item item--destaque" data-tipo="cafe" data-revelar data-atraso="60">
+        <div class="item__topo"><h3>Coado do dia</h3><span class="preco">R$ 11</span></div>
+        <p>V60, moagem média, 300 ml. A origem muda toda terça-feira.</p>
+        <span class="fita">favorito da casa</span>
+        <span class="item__marca" aria-hidden="true">02</span>
+      </article>
+      <article class="item" data-tipo="cafe" data-revelar data-atraso="120">
+        <div class="item__topo"><h3>Cappuccino</h3><span class="preco">R$ 13</span></div>
+        <p>Leite do sítio vizinho, espuma densa, canela por cima se você deixar.</p>
+        <span class="item__marca" aria-hidden="true">03</span>
+      </article>
+      <article class="item" data-tipo="cafe" data-revelar><div class="item__topo"><h3>Cold brew</h3><span class="preco">R$ 14</span></div>
+        <p>Dezoito horas de infusão a frio, servido com uma pedra grande de gelo.</p>
+        <span class="item__marca" aria-hidden="true">04</span>
+      </article>
+      <article class="item" data-tipo="doce" data-revelar data-atraso="60">
+        <div class="item__topo"><h3>Bolo de fubá cremoso</h3><span class="preco">R$ 9</span></div>
+        <p>Fatia alta, borda dourada, receita da avó da Rita. Sai quente às 9h.</p>
+        <span class="item__marca" aria-hidden="true">05</span>
+      </article>
+      <article class="item" data-tipo="doce" data-revelar data-atraso="120">
+        <div class="item__topo"><h3>Cookie de chocolate</h3><span class="preco">R$ 8</span></div>
+        <p>Meio amargo, sal grosso no topo, macio no meio até o fim da tarde.</p>
+        <span class="item__marca" aria-hidden="true">06</span>
+      </article>
+      <article class="item" data-tipo="salgado" data-revelar>
+        <div class="item__topo"><h3>Pão na chapa</h3><span class="preco">R$ 7</span></div>
+        <p>Pão francês das 6h40, manteiga de verdade, prensado com calma.</p>
+        <span class="item__marca" aria-hidden="true">07</span>
+      </article>
+      <article class="item" data-tipo="salgado" data-revelar data-atraso="60">
+        <div class="item__topo"><h3>Queijo quente da casa</h3><span class="preco">R$ 16</span></div>
+        <p>Pão de fermentação natural, queijo meia-cura, tomate assado devagar.</p>
+        <span class="item__marca" aria-hidden="true">08</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISITA ================= -->
+<section class="secao visita" id="visita">
+  <div class="secao__interno visita__grade">
+    <div class="visita__texto">
+      <p class="rotulo" data-revelar>Onde e quando</p>
+      <h2 class="titulo-secao" data-revelar data-atraso="60">A porta fica aberta <em>cedo</em></h2>
+
+      <div class="status" id="cartaoStatus" data-revelar data-atraso="120">
+        <span class="ponto-vivo" aria-hidden="true"></span>
+        <strong id="statusTexto">Conferindo o relógio…</strong>
+        <span id="statusDetalhe">—</span>
+      </div>
+
+      <table class="horarios" data-revelar data-atraso="180">
+        <caption class="oculto">Horário de funcionamento</caption>
+        <tbody>
+          <tr data-dia="1 2 3 4 5"><th scope="row">Segunda a sexta</th><td>7h — 19h</td></tr>
+          <tr data-dia="6"><th scope="row">Sábado</th><td>8h — 18h</td></tr>
+          <tr data-dia="0"><th scope="row">Domingo</th><td>8h — 13h</td></tr>
+        </tbody>
+      </table>
+
+      <address class="endereco" data-revelar data-atraso="240">
+        Rua das Acácias, 214 — Jardim Bela Vista<br />
+        esquina com a praça, ao lado da padaria do seu Aldo
+      </address>
+
+      <div class="hero__acoes" data-revelar data-atraso="300">
+        <a class="botao" href="#topo">Chamar no balcão</a>
+        <a class="botao botao--vazado" href="#cardapio">Rever o cardápio</a>
+      </div>
+    </div>
+
+    <div class="visita__mapa" data-revelar data-atraso="120">
+      <div class="mapa" aria-hidden="true">
+        <span class="mapa__quadra" style="left:6%;top:6%;width:42%;height:24%"></span>
+        <span class="mapa__quadra" style="left:70%;top:6%;width:24%;height:24%"></span>
+        <span class="mapa__quadra" style="left:6%;top:55%;width:12%;height:18%"></span>
+        <span class="mapa__quadra" style="left:70%;top:55%;width:24%;height:18%"></span>
+        <span class="mapa__quadra" style="left:70%;top:86%;width:24%;height:10%"></span>
+
+        <span class="mapa__rua mapa__rua--h"></span>
+        <span class="mapa__rua mapa__rua--h2"></span>
+        <span class="mapa__rua mapa__rua--v"></span>
+
+        <span class="mapa__praca">
+          <i style="left:18%;top:26%"></i>
+          <i style="left:52%;top:18%"></i>
+          <i style="left:34%;top:60%"></i>
+          <i style="left:70%;top:58%"></i>
+        </span>
+
+        <span class="mapa__pino"><i></i></span>
+        <span class="mapa__rotulo">Café da Esquina</span>
+      </div>
+      <p class="mapa__nota">mapa ilustrativo — a esquina é a da praça</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="secao__interno rodape__grade">
+    <p class="rodape__marca">Café <em>da Esquina</em></p>
+    <p class="rodape__nota">
+      Página de demonstração. Nome, endereço e preços são fictícios.
+    </p>
+    <p class="rodape__nota">Feito com café coado e três abas abertas.</p>
+  </div>
+</footer>
+
+<script src="animacoes.js"></script>
+</body>
+</html>
